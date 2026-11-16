@@ -1,0 +1,52 @@
+{
+  "_note": "2026-11-12 측정값. 원본 jsonl은 측정 환경을 재구성하면서 유실되어, 당시 집계 보고서의 수치를 옮겨 적었다. 재측정 원본은 scripts/run_all.sh가 results/raw/에 남긴다.",
+  "env": {
+    "host": "WSL2 (Oracle Linux 9.5), 22 vCPU / 31 GiB",
+    "mariadb": ["10.11.7", "10.11.19"],
+    "image": "공식 mariadb:<ver> (Ubuntu 22.04) + libgoogle-perftools4 2.9.1 + libjemalloc2 5.2.1",
+    "preload": "LD_PRELOAD (mysqld_safe malloc-lib과 같은 방식), @@version_malloc_library로 확인",
+    "config": "conf/test.cnf (BP 1G, PFS memory/%=ON, sort/join 4M)"
+  },
+  "configs": {
+    "tc_default": "tcmalloc 기본값",
+    "tc_aggressive": "TCMALLOC_AGGRESSIVE_DECOMMIT=true",
+    "jemalloc": "jemalloc 기본값",
+    "jemalloc_bg": "MALLOC_CONF=background_thread:true"
+  },
+  "memory_mib": {
+    "_cols": "peak_rss: 고부하 중 최대 RSS / after_rss: 고부하 후 10초 유휴 RSS / after_anon_nonbp: 같은 시점 버퍼풀 제외 익명 RSS / light_anon_nonbp: 경부하 후 / pfs_nonbp: PFS 합계-버퍼풀 / alloc: 할당자 내부 통계(고부하 후)",
+    "rows": [
+      {"ver": "10.11.7",  "cfg": "tc_default",    "peak_rss": 4617, "after_rss": 4613, "after_anon_nonbp": 4278, "light_anon_nonbp": 4284, "pfs_nonbp": 117, "alloc": "page heap free 4,060 / released 7"},
+      {"ver": "10.11.7",  "cfg": "tc_aggressive", "peak_rss": 4388, "after_rss": 559,  "after_anon_nonbp": 221,  "light_anon_nonbp": 224,  "pfs_nonbp": 117, "alloc": "page heap free 0 / released 4,128"},
+      {"ver": "10.11.7",  "cfg": "jemalloc",      "peak_rss": 5443, "after_rss": 4833, "after_anon_nonbp": 4731, "light_anon_nonbp": 4732, "pfs_nonbp": 117, "alloc": "resident - allocated 4,606"},
+      {"ver": "10.11.7",  "cfg": "jemalloc_bg",   "peak_rss": 5440, "after_rss": 626,  "after_anon_nonbp": 317,  "light_anon_nonbp": 343,  "pfs_nonbp": 117, "alloc": "resident - allocated 80, background threads 4"},
+      {"ver": "10.11.19", "cfg": "tc_default",    "peak_rss": 4690, "after_rss": 4687, "after_anon_nonbp": 4216, "light_anon_nonbp": 4221, "pfs_nonbp": 117, "alloc": "page heap free 3,993 / released 6"},
+      {"ver": "10.11.19", "cfg": "tc_aggressive", "peak_rss": 4400, "after_rss": 562,  "after_anon_nonbp": 224,  "light_anon_nonbp": 217,  "pfs_nonbp": 117, "alloc": "page heap free 0 / released 4,107"},
+      {"ver": "10.11.19", "cfg": "jemalloc",      "peak_rss": 5730, "after_rss": 5150, "after_anon_nonbp": 4815, "light_anon_nonbp": 4816, "pfs_nonbp": 117, "alloc": "resident - allocated 4,662"},
+      {"ver": "10.11.19", "cfg": "jemalloc_bg",   "peak_rss": 5614, "after_rss": 871,  "after_anon_nonbp": 320,  "light_anon_nonbp": 379,  "pfs_nonbp": 117, "alloc": "resident - allocated 75, background threads 4"}
+    ],
+    "manual_release": "tc_default에서 tcrelease.gdb(MallocExtension_ReleaseFreeMemory) 실행: 정지 0.24~0.43초, 이후 RSS 559~691 MiB"
+  },
+  "sysbench_paired": {
+    "_desc": "oltp_read_write 32스레드, 워밍업 15초 + 측정 45초, 8테이블×10만 행, 컨테이너 IP 직접 접속. 한 라운드 안에서 4구성을 연달아 돌리고 6라운드 반복(다른 부하가 있는 호스트 3라운드 + 정리 후 3라운드). 값은 같은 라운드 tc_default 대비 %: [평균, 최소, 최대]",
+    "rows": [
+      {"ver": "10.11.7",  "cfg": "tc_default",    "tps": [0, 0, 0],          "tps_per_core": [0, 0, 0],            "p95": 0,    "minflt_per_s": 142},
+      {"ver": "10.11.7",  "cfg": "tc_aggressive", "tps": [-7.7, -15.2, 2.7], "tps_per_core": [-8.4, -11.8, -6.5],  "p95": 9.5,  "minflt_per_s": 22745},
+      {"ver": "10.11.7",  "cfg": "jemalloc",      "tps": [-4.3, -8.6, 0.9],  "tps_per_core": [-0.7, -4.6, 2.3],    "p95": 2.3,  "minflt_per_s": 210},
+      {"ver": "10.11.7",  "cfg": "jemalloc_bg",   "tps": [1.8, -11.9, 27.3], "tps_per_core": [0.2, -9.2, 10.2],    "p95": 0.6,  "minflt_per_s": 512},
+      {"ver": "10.11.19", "cfg": "tc_default",    "tps": [0, 0, 0],          "tps_per_core": [0, 0, 0],            "p95": 0,    "minflt_per_s": 343},
+      {"ver": "10.11.19", "cfg": "tc_aggressive", "tps": [-3.5, -17.5, 5.6], "tps_per_core": [-12.6, -14.4, -10.3], "p95": 6.2, "minflt_per_s": 59416},
+      {"ver": "10.11.19", "cfg": "jemalloc",      "tps": [0.6, -12.3, 26.4], "tps_per_core": [-1.3, -5.7, 7.3],    "p95": -0.2, "minflt_per_s": 71},
+      {"ver": "10.11.19", "cfg": "jemalloc_bg",   "tps": [-4.5, -22.2, 15.3], "tps_per_core": [-2.5, -10.6, 8.8],  "p95": 5.7,  "minflt_per_s": 175}
+    ]
+  },
+  "first_run_10.11.7_tcmalloc_only": {
+    "_desc": "1차 측정(같은 날 오전). sysbench는 docker-proxy(127.0.0.1 포트 매핑) 경유라 약 750 TPS에서 proxy가 병목이었다.",
+    "memory_mib": {
+      "tc_default": {"peak_rss": 4489, "idle_rss": 4487, "pageheap_free": 4086, "released": 7, "manual_release": "0.57초, 이후 RSS 404"},
+      "tc_release_rate_10": {"idle_rss": 4458},
+      "tc_aggressive": {"idle_rss": 355}
+    },
+    "sysbench_tc_aggressive_vs_default": {"tps": [748.7, 724.7], "p95_ms": [51.0, 53.4], "cpu_cores": [4.37, 4.44], "minflt_per_s": [74, 5968]}
+  }
+}

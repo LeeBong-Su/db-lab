@@ -1,0 +1,1 @@
+{"label": "smoke_10.11.19_jemalloc_bg", "image": "mdb-alloc:10.11.19", "ver": "10.11.19-MariaDB-ubu2204\tjemalloc 5.2.1-0-gea6b3e973b477b8061e0076bb257dbd7f3faa756", "env": ["MALLOC_CONF=background_thread:true"], "tps": 3866.48, "qps": 77329.55, "p95_ms": 12.08, "avg_ms": 8.27, "cpu_cores": 12.16, "minflt_per_s": 208, "rss_end_mib": 552.2}
