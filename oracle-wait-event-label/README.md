@@ -27,7 +27,7 @@ controlfile I/O가 느려진 걸까, 19c 실행계획이 controlfile을 더 읽�
 |---|---|---|
 | undo 쿼리 실행당 controlfile 읽기 (fixed stats 없음) | 12회 | 12회 |
 | 같은 조건, 한 번 읽는 데 걸린 시간 | 1.7 µs | 1.4 µs |
-| 새 세션 1회 실행 중 `PGA memory operation` 대기 (10046) | 23회 | 2회 |
+| 새 세션 1회 실행 중 `PGA memory operation` 대기 (10046) | 22회 | 2회 |
 | 동시 기동 200회, 원래 쿼리: cfsr / PGA | 5 / 103 | 53 / 0 |
 | 동시 기동 200회, 수정본: cfsr / ON CPU | 1 / 98 | 0 / 93 |
 
@@ -174,19 +174,20 @@ S0 = 생성 직후(fixed object 통계 없음), S2 = `gather_fixed_objects_stats
 ```
 12.2.0.1                                  19.33
   [PARSE]                                   [PARSE]
-  PGA memory operation x1                   [EXEC]
+  PGA memory operation                      [EXEC]
   [EXEC]                                    SQL*Net message to client
   SQL*Net message to client                 asynch descriptor resize
   PGA memory operation x13                  Disk file operations I/O x2
-  Disk file operations I/O x2               control file sequential read x8   ← 마지막 대기
-  PGA memory operation x1                   (CPU: DBA_UNDO_EXTENTS 처리)
-  control file sequential read x4           [FETCH]
-  PGA memory operation x1                   PGA memory operation x1
-  control file sequential read x4           SQL*Net message from client
-  PGA memory operation x5                 ← 마지막 대기
+  asynch descriptor resize                  control file sequential read x8   ← 마지막 대기
+  Disk file operations I/O x2               (CPU: DBA_UNDO_EXTENTS 처리)
+  PGA memory operation                      [FETCH]
+  control file sequential read x4           PGA memory operation
+  PGA memory operation                      SQL*Net message from client
+  control file sequential read x4
+  PGA memory operation x4                 ← 마지막 대기
   (CPU: DBA_UNDO_EXTENTS 처리)
   [FETCH]
-  PGA memory operation x1
+  PGA memory operation
   SQL*Net message from client
 ```
 
