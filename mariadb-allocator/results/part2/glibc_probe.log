@@ -1,0 +1,29 @@
+=== glibc 기본값
+libc6 = libc6-dbg = 2.35-0ubuntu3.18
+env:  | malloc=system
+[기동 직후] anon_nonbp=154.1 MiB
+mmap_threshold=19927040 trim_threshold=39854080 no_dyn_threshold=0 n_mmaps=57 mmapped_mem=154251264
+arenas=13 system_mem=10489856 top_total=1411040 tops_over_trim=0 max_thread_top=132032 main_top=62272
+[고부하 10초 뒤] anon_nonbp=5118.9 MiB
+mmap_threshold=19927040 trim_threshold=39854080 no_dyn_threshold=0 n_mmaps=57 mmapped_mem=154251264
+arenas=89 system_mem=5221355520 top_total=1009732048 tops_over_trim=0 max_thread_top=17066576 main_top=3932128
+malloc_trim=1
+trim_sec=0.33
+[malloc_trim 뒤] anon_nonbp=1127.6 MiB
+mmap_threshold=19927040 trim_threshold=39854080 no_dyn_threshold=0 n_mmaps=57 mmapped_mem=154251264
+arenas=89 system_mem=5217427456 top_total=1005804064 tops_over_trim=0 max_thread_top=17066576 main_top=4064
+
+=== MALLOC_ARENA_MAX=4
+libc6 = libc6-dbg = 2.35-0ubuntu3.18
+env: MALLOC_ARENA_MAX=4 | malloc=system
+[기동 직후] anon_nonbp=154.1 MiB
+mmap_threshold=19927040 trim_threshold=39854080 no_dyn_threshold=0 n_mmaps=57 mmapped_mem=154251264
+arenas=4 system_mem=9285632 top_total=234320 tops_over_trim=0 max_thread_top=127424 main_top=62496
+[고부하 10초 뒤] anon_nonbp=4793.5 MiB
+mmap_threshold=19927040 trim_threshold=39854080 no_dyn_threshold=0 n_mmaps=57 mmapped_mem=154251264
+arenas=4 system_mem=4873228288 top_total=51028432 tops_over_trim=0 max_thread_top=32597664 main_top=134976
+malloc_trim=1
+trim_sec=0.36
+[malloc_trim 뒤] anon_nonbp=229.7 MiB
+mmap_threshold=19927040 trim_threshold=39854080 no_dyn_threshold=0 n_mmaps=57 mmapped_mem=154251264
+arenas=4 system_mem=4873097216 top_total=50897360 tops_over_trim=0 max_thread_top=32597664 main_top=3904

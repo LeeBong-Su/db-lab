@@ -7,6 +7,7 @@
 - 실험일: 2026-11-12 (스크립트 재구성·재검증 2026-11-16~17)
 - 버전: MariaDB **10.11.7**, **10.11.19**(실험 시점 10.11 최신 출시본), gperftools(tcmalloc) **2.9.1**, jemalloc **5.2.1**, sysbench 1.0.20
 - 수치: [`results/summary-2026-11-12.json`](results/summary-2026-11-12.json), 차트: [`results/memory.png`](results/memory.png), [`results/perf.png`](results/perf.png)
+- **2편 (2026-12-04)**: glibc malloc 기준선, jemalloc `dirty_decay_ms`/`narenas` 튜닝, "쉬는 스레드" 가설 소스 검증 → [`README-part2.md`](README-part2.md)
 
 ![메모리 반환](results/memory.png)
 ![성능 비용](results/perf.png)
@@ -234,8 +235,8 @@ gdb -p $(pidof mariadbd) -batch -q -nx --readnever -x scripts/gdb/jestats.gdb
 
 ## 10. 다음에 해볼 것
 
-- 개발 DB 한 대에 jemalloc + `background_thread:true`를 적용해 며칠 동안 RSS와 성능 보기 (`mysqld_safe`의 `malloc-lib` + `MALLOC_CONF` 환경변수)
-- jemalloc `dirty_decay_ms` / `muzzy_decay_ms`와 `narenas`로 피크를 낮출 수 있는지
+- 개발 DB 한 대에 jemalloc + `background_thread:true`를 적용해 며칠 동안 RSS와 성능 보기 (`mysqld_safe`의 `malloc-lib` + `MALLOC_CONF` 환경변수). 2편 결과로 `dirty_decay_ms:1000`을 더한 설정을 추천한다
+- ~~jemalloc `dirty_decay_ms` / `muzzy_decay_ms`와 `narenas`로 피크를 낮출 수 있는지~~ → [2편](README-part2.md)에서 확인했다. `muzzy_decay_ms`는 5.2.1 기본값이 이미 0이다
 - tcmalloc을 유지할 경우 한가한 시간대 주기적 `ReleaseFreeMemory`의 정지 시간과 효과
 - MariaDB에서 할당자 반환을 다루는 이슈(예: MDEV-35700) 추적
 
@@ -246,7 +247,9 @@ gdb -p $(pidof mariadbd) -batch -q -nx --readnever -x scripts/gdb/jestats.gdb
 ```
 mariadb-allocator/
 ├── README.md
+├── README-part2.md            # 2편
 ├── docker/Dockerfile          # mariadb:<ver> + tcmalloc + jemalloc + gdb
+├── docker/Dockerfile.dbg      # 2편 검증용: + libc6-dbg
 ├── conf/test.cnf              # 컨테이너 /etc/mysql/conf.d
 ├── scripts/
 │   ├── setup.sh               # 이미지 빌드 + 데이터 볼륨
@@ -258,9 +261,15 @@ mariadb-allocator/
 │   ├── summarize.py           # 집계 (짝 비교)
 │   ├── make_charts.py         # 차트
 │   ├── rss_breakdown.sh       # 실서버 smaps 분해
-│   └── gdb/{tcstats,tcrelease,jestats}.gdb
+│   ├── run_part2.sh           # 2편 전체 실행 (glibc / jemalloc 튜닝 / 스레드 가설)
+│   ├── summarize_part2.py     # 2편 집계 (라운드 번호로 짝 비교)
+│   ├── make_charts_part2.py   # 2편 차트
+│   ├── glibc_probe.sh         # 2편 glibc 아레나 내부 검증 (디버그 심볼 이미지)
+│   └── gdb/{tcstats,tcrelease,jestats,glstats,gltrim,glarenas}.gdb
 └── results/
     ├── summary-2026-11-12.json  # 본 실험 수치
     ├── memory.png, perf.png
+    ├── summary-part2.json, part2-memory.png, part2-perf.png   # 2편
+    ├── part2/                   # 2편 원본(jsonl, 실행 로그, glibc 검증 로그)
     └── smoke/                   # 재구성 후 확인 실행 원본(jsonl)
 ```

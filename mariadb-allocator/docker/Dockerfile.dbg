@@ -1,0 +1,10 @@
+# 검증용: mdb-alloc:<ver> + glibc 디버그 심볼 (scripts/glibc_probe.sh 전용, 측정용 아님)
+# 주의: libc6-dbg는 같은 버전의 libc6를 요구하므로 apt가 libc6도 최신 패치로 올린다(예: 2.35-0ubuntu3.7 → 3.18).
+#       실행 중인 컨테이너에 설치하면 mariadbd는 옛 libc를, gdb는 새 libc 심볼을 보게 되어
+#       함수 호출(malloc_trim 등)이 엉뚱한 주소로 가서 SIGSEGV가 난다. 그래서 이미지 빌드 단계에서 설치한다.
+# 빌드: docker build --build-arg VER=10.11.7 -f docker/Dockerfile.dbg -t mdb-alloc-dbg:10.11.7 docker/
+ARG VER=10.11.7
+FROM mdb-alloc:${VER}
+RUN apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends libc6-dbg >/dev/null \
+ && rm -rf /var/lib/apt/lists/*

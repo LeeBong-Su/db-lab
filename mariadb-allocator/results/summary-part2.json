@@ -1,0 +1,645 @@
+{
+ "memory_mib": {
+  "jemalloc_pool": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
+   ],
+   "args": [
+    "--thread-handling=pool-of-threads"
+   ],
+   "peak_hwm": 7805.6,
+   "peak_hwm_range": [
+    7694.6,
+    7916.6
+   ],
+   "after_rss": 7081.2,
+   "after_anon_nonbp": 6908.1,
+   "after_anon_nonbp_range": [
+    6731.3,
+    7085.0
+   ],
+   "light_anon_nonbp": 6765.8,
+   "pfs_nonbp": 114.4,
+   "held_kind": "resident-allocated",
+   "held": 6873.0,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 141.5,
+   "heavy_stmt_per_s": 19.9,
+   "arenas": null,
+   "bg_threads": 0,
+   "alive": true
+  },
+  "tc_default": {
+   "alloc": "tcmalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4"
+   ],
+   "args": [],
+   "peak_hwm": 4766.5,
+   "peak_hwm_range": [
+    4743.0,
+    4790.0
+   ],
+   "after_rss": 4762.1,
+   "after_anon_nonbp": 4607.6,
+   "after_anon_nonbp_range": [
+    4585.0,
+    4630.2
+   ],
+   "light_anon_nonbp": 4615.1,
+   "pfs_nonbp": 116.7,
+   "held_kind": "page heap free",
+   "held": 4352.0,
+   "release_anon_nonbp": 222.4,
+   "release_rss": 377.1,
+   "release_sec": 0.4,
+   "threads": 68,
+   "heavy_stmt_per_s": 19.2,
+   "arenas": null,
+   "bg_threads": null,
+   "alive": true
+  },
+  "glibc_mmap128k": {
+   "alloc": "glibc",
+   "n": 2,
+   "env": [
+    "MALLOC_MMAP_THRESHOLD_=131072"
+   ],
+   "args": [],
+   "peak_hwm": 5216.1,
+   "peak_hwm_range": [
+    5166.1,
+    5266.2
+   ],
+   "after_rss": 4336.9,
+   "after_anon_nonbp": 4184.4,
+   "after_anon_nonbp_range": [
+    4124.9,
+    4243.8
+   ],
+   "light_anon_nonbp": 4184.4,
+   "pfs_nonbp": 116.8,
+   "held_kind": "arena free(가상)",
+   "held": 4015.1,
+   "release_anon_nonbp": 183.8,
+   "release_rss": 336.5,
+   "release_sec": 0.5,
+   "threads": 72,
+   "heavy_stmt_per_s": 19.1,
+   "arenas": 92.5,
+   "bg_threads": null,
+   "alive": true
+  },
+  "jemalloc_bg_d1s": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF=background_thread:true,dirty_decay_ms:1000"
+   ],
+   "args": [],
+   "peak_hwm": 5143.6,
+   "peak_hwm_range": [
+    5124.5,
+    5162.8
+   ],
+   "after_rss": 369.1,
+   "after_anon_nonbp": 215.7,
+   "after_anon_nonbp_range": [
+    215.4,
+    215.9
+   ],
+   "light_anon_nonbp": 220.1,
+   "pfs_nonbp": 116.7,
+   "held_kind": "resident-allocated",
+   "held": 55.5,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 73,
+   "heavy_stmt_per_s": 19.6,
+   "arenas": null,
+   "bg_threads": 4,
+   "alive": true
+  },
+  "jemalloc_bg_na8": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF=background_thread:true,narenas:8"
+   ],
+   "args": [],
+   "peak_hwm": 5615.5,
+   "peak_hwm_range": [
+    5599.5,
+    5631.5
+   ],
+   "after_rss": 387.8,
+   "after_anon_nonbp": 234.3,
+   "after_anon_nonbp_range": [
+    231.0,
+    237.6
+   ],
+   "light_anon_nonbp": 286.9,
+   "pfs_nonbp": 116.7,
+   "held_kind": "resident-allocated",
+   "held": 68.6,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 72.5,
+   "heavy_stmt_per_s": 19.7,
+   "arenas": null,
+   "bg_threads": 4,
+   "alive": true
+  },
+  "glibc_arena4": {
+   "alloc": "glibc",
+   "n": 2,
+   "env": [
+    "MALLOC_ARENA_MAX=4"
+   ],
+   "args": [],
+   "peak_hwm": 5080.9,
+   "peak_hwm_range": [
+    5053.0,
+    5108.8
+   ],
+   "after_rss": 4953.4,
+   "after_anon_nonbp": 4800.8,
+   "after_anon_nonbp_range": [
+    4677.2,
+    4924.4
+   ],
+   "light_anon_nonbp": 4800.8,
+   "pfs_nonbp": 116.8,
+   "held_kind": "arena free(가상)",
+   "held": 4628.6,
+   "release_anon_nonbp": 221.3,
+   "release_rss": 374.1,
+   "release_sec": 0.4,
+   "threads": 70.5,
+   "heavy_stmt_per_s": 19.7,
+   "arenas": 4,
+   "bg_threads": null,
+   "alive": true
+  },
+  "jemalloc_tc0": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
+   ],
+   "args": [
+    "--thread-cache-size=0"
+   ],
+   "peak_hwm": 4484.8,
+   "peak_hwm_range": [
+    4439.1,
+    4530.5
+   ],
+   "after_rss": 399.2,
+   "after_anon_nonbp": 245.8,
+   "after_anon_nonbp_range": [
+    201.2,
+    290.4
+   ],
+   "light_anon_nonbp": 231.2,
+   "pfs_nonbp": 114.3,
+   "held_kind": "resident-allocated",
+   "held": 76.8,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 8.5,
+   "heavy_stmt_per_s": 18.5,
+   "arenas": null,
+   "bg_threads": 0,
+   "alive": true
+  },
+  "jemalloc_bg": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF=background_thread:true"
+   ],
+   "args": [],
+   "peak_hwm": 5334.5,
+   "peak_hwm_range": [
+    5332.5,
+    5336.5
+   ],
+   "after_rss": 384.2,
+   "after_anon_nonbp": 230.8,
+   "after_anon_nonbp_range": [
+    228.5,
+    233.0
+   ],
+   "light_anon_nonbp": 343.9,
+   "pfs_nonbp": 116.7,
+   "held_kind": "resident-allocated",
+   "held": 70.4,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 72,
+   "heavy_stmt_per_s": 19.7,
+   "arenas": null,
+   "bg_threads": 4,
+   "alive": true
+  },
+  "glibc": {
+   "alloc": "glibc",
+   "n": 2,
+   "env": [],
+   "args": [],
+   "peak_hwm": 5283.9,
+   "peak_hwm_range": [
+    5283.7,
+    5284.2
+   ],
+   "after_rss": 5276.6,
+   "after_anon_nonbp": 5123.9,
+   "after_anon_nonbp_range": [
+    5116.9,
+    5130.9
+   ],
+   "light_anon_nonbp": 5123.9,
+   "pfs_nonbp": 116.7,
+   "held_kind": "arena free(가상)",
+   "held": 4960.9,
+   "release_anon_nonbp": 1036.6,
+   "release_rss": 1189.3,
+   "release_sec": 0.4,
+   "threads": 69.5,
+   "heavy_stmt_per_s": 20.3,
+   "arenas": 87,
+   "bg_threads": null,
+   "alive": true
+  },
+  "jemalloc": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
+   ],
+   "args": [],
+   "peak_hwm": 5492.8,
+   "peak_hwm_range": [
+    5490.8,
+    5494.8
+   ],
+   "after_rss": 4778.8,
+   "after_anon_nonbp": 4625.4,
+   "after_anon_nonbp_range": [
+    4618.8,
+    4632.0
+   ],
+   "light_anon_nonbp": 4628.8,
+   "pfs_nonbp": 116.7,
+   "held_kind": "resident-allocated",
+   "held": 4559.7,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 68,
+   "heavy_stmt_per_s": 19.6,
+   "arenas": null,
+   "bg_threads": 0,
+   "alive": true
+  },
+  "jemalloc_bg_na8_d1s": {
+   "alloc": "jemalloc",
+   "n": 2,
+   "env": [
+    "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF=background_thread:true,narenas:8,dirty_decay_ms:1000"
+   ],
+   "args": [],
+   "peak_hwm": 5058.5,
+   "peak_hwm_range": [
+    5006.6,
+    5110.4
+   ],
+   "after_rss": 366.4,
+   "after_anon_nonbp": 212.9,
+   "after_anon_nonbp_range": [
+    212.8,
+    213.0
+   ],
+   "light_anon_nonbp": 215.9,
+   "pfs_nonbp": 116.8,
+   "held_kind": "resident-allocated",
+   "held": 49.0,
+   "release_anon_nonbp": null,
+   "release_rss": null,
+   "release_sec": null,
+   "threads": 73.5,
+   "heavy_stmt_per_s": 19.2,
+   "arenas": null,
+   "bg_threads": 4,
+   "alive": true
+  }
+ },
+ "sysbench_paired": {
+  "tc_default": {
+   "tc_default": {
+    "n": 5,
+    "tps_abs": 4356,
+    "cores": 12.72,
+    "tps": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tps_per_core": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p95": 0.0,
+    "minflt_per_s": 179,
+    "consistent_sign": false
+   },
+   "glibc_arena4": {
+    "n": 5,
+    "tps_abs": 4113,
+    "cores": 12.53,
+    "tps": [
+     -5.4,
+     -16.6,
+     2.1
+    ],
+    "tps_per_core": [
+     -4.1,
+     -10.1,
+     0.2
+    ],
+    "p95": 8.9,
+    "minflt_per_s": 99,
+    "consistent_sign": false
+   },
+   "jemalloc_bg": {
+    "n": 5,
+    "tps_abs": 4330,
+    "cores": 12.74,
+    "tps": [
+     -0.4,
+     -14.9,
+     9.0
+    ],
+    "tps_per_core": [
+     -0.7,
+     -8.8,
+     5.0
+    ],
+    "p95": 5.5,
+    "minflt_per_s": 395,
+    "consistent_sign": false
+   },
+   "jemalloc_bg_d1s": {
+    "n": 5,
+    "tps_abs": 4365,
+    "cores": 12.82,
+    "tps": [
+     0.2,
+     -1.3,
+     4.5
+    ],
+    "tps_per_core": [
+     -0.5,
+     -1.4,
+     2.3
+    ],
+    "p95": -0.3,
+    "minflt_per_s": 3040,
+    "consistent_sign": false
+   },
+   "glibc_mmap128k": {
+    "n": 5,
+    "tps_abs": 3639,
+    "cores": 12.79,
+    "tps": [
+     -16.4,
+     -18.9,
+     -14.5
+    ],
+    "tps_per_core": [
+     -16.8,
+     -18.2,
+     -15.8
+    ],
+    "p95": 19.8,
+    "minflt_per_s": 40144,
+    "consistent_sign": true
+   },
+   "jemalloc_bg_na8_d1s": {
+    "n": 5,
+    "tps_abs": 4421,
+    "cores": 12.91,
+    "tps": [
+     1.6,
+     -1.5,
+     8.5
+    ],
+    "tps_per_core": [
+     0.1,
+     -1.8,
+     4.0
+    ],
+    "p95": -2.6,
+    "minflt_per_s": 2338,
+    "consistent_sign": false
+   },
+   "jemalloc_bg_na8": {
+    "n": 5,
+    "tps_abs": 4413,
+    "cores": 12.89,
+    "tps": [
+     1.4,
+     -2.3,
+     4.5
+    ],
+    "tps_per_core": [
+     0.1,
+     -2.3,
+     1.8
+    ],
+    "p95": -2.7,
+    "minflt_per_s": 690,
+    "consistent_sign": false
+   },
+   "glibc": {
+    "n": 5,
+    "tps_abs": 4302,
+    "cores": 12.69,
+    "tps": [
+     -1.1,
+     -12.8,
+     7.0
+    ],
+    "tps_per_core": [
+     -0.9,
+     -7.9,
+     4.2
+    ],
+    "p95": 7.3,
+    "minflt_per_s": 167,
+    "consistent_sign": false
+   }
+  },
+  "jemalloc_bg": {
+   "jemalloc_bg": {
+    "n": 5,
+    "tps_abs": 4330,
+    "cores": 12.74,
+    "tps": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tps_per_core": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p95": 0.0,
+    "minflt_per_s": 395,
+    "consistent_sign": false
+   },
+   "glibc_arena4": {
+    "n": 5,
+    "tps_abs": 4113,
+    "cores": 12.53,
+    "tps": [
+     -4.9,
+     -8.0,
+     -2.0
+    ],
+    "tps_per_core": [
+     -3.4,
+     -5.8,
+     -1.3
+    ],
+    "p95": 4.1,
+    "minflt_per_s": 99,
+    "consistent_sign": true
+   },
+   "jemalloc_bg_d1s": {
+    "n": 5,
+    "tps_abs": 4365,
+    "cores": 12.82,
+    "tps": [
+     1.3,
+     -8.1,
+     16.7
+    ],
+    "tps_per_core": [
+     0.4,
+     -4.8,
+     8.5
+    ],
+    "p95": -1.7,
+    "minflt_per_s": 3040,
+    "consistent_sign": false
+   },
+   "glibc_mmap128k": {
+    "n": 5,
+    "tps_abs": 3639,
+    "cores": 12.79,
+    "tps": [
+     -15.6,
+     -22.5,
+     -4.7
+    ],
+    "tps_per_core": [
+     -16.1,
+     -20.1,
+     -10.3
+    ],
+    "p95": 17.8,
+    "minflt_per_s": 40144,
+    "consistent_sign": true
+   },
+   "tc_default": {
+    "n": 5,
+    "tps_abs": 4356,
+    "cores": 12.72,
+    "tps": [
+     1.2,
+     -8.3,
+     17.5
+    ],
+    "tps_per_core": [
+     1.0,
+     -4.7,
+     9.7
+    ],
+    "p95": -1.4,
+    "minflt_per_s": 179,
+    "consistent_sign": false
+   },
+   "jemalloc_bg_na8_d1s": {
+    "n": 5,
+    "tps_abs": 4421,
+    "cores": 12.91,
+    "tps": [
+     2.5,
+     -6.1,
+     16.1
+    ],
+    "tps_per_core": [
+     1.0,
+     -4.3,
+     7.7
+    ],
+    "p95": -4.6,
+    "minflt_per_s": 2338,
+    "consistent_sign": false
+   },
+   "jemalloc_bg_na8": {
+    "n": 5,
+    "tps_abs": 4413,
+    "cores": 12.89,
+    "tps": [
+     2.3,
+     -6.1,
+     14.7
+    ],
+    "tps_per_core": [
+     0.9,
+     -4.2,
+     7.1
+    ],
+    "p95": -4.7,
+    "minflt_per_s": 690,
+    "consistent_sign": false
+   },
+   "glibc": {
+    "n": 5,
+    "tps_abs": 4302,
+    "cores": 12.69,
+    "tps": [
+     -0.3,
+     -12.8,
+     12.4
+    ],
+    "tps_per_core": [
+     -0.1,
+     -7.2,
+     5.9
+    ],
+    "p95": 4.8,
+    "minflt_per_s": 167,
+    "consistent_sign": false
+   }
+  }
+ }
+}
