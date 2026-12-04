@@ -1,0 +1,16 @@
+[dbca] 07:14:35
+66% complete
+69% complete
+70% complete
+100% complete
+Database creation complete. For details check the logfiles at:
+[post] 07:27:09
+
+ DATAFILES UNDO_EXTENTS VERSION
+---------- ------------ -----------------
+	22	   1058 19.0.0.0.0
+
+  PATCH_ID ACTION	   STATUS
+---------- --------------- -------------------------
+  39915792 APPLY	   SUCCESS
+[done] 07:29:37

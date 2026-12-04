@@ -1,0 +1,23 @@
+{
+  "description": "운영 DB 한 대(Oracle 12.2.0.1 SE2 -> 19.33 SE2 이관)의 분 단위 대기 이벤트 수집값. 하루(00~24시) 동안 해당 이벤트가 1건 이상 찍힌 분의 수. D0 = 이관일(새 서버 수집 시작 00:24).",
+  "collector": "매분 :00 에 sqlplus 로 waitevent_naive.sql 과 같은 패턴의 쿼리 실행, 같은 순간 undo_usage/redo_status 수집기도 기동",
+  "days": [
+    {"day": -6, "pga_memory_operation": 633, "control_file_sequential_read": 58},
+    {"day": -5, "pga_memory_operation": 633, "control_file_sequential_read": 51},
+    {"day": -4, "pga_memory_operation": 648, "control_file_sequential_read": 65},
+    {"day": -3, "pga_memory_operation": 651, "control_file_sequential_read": 58},
+    {"day": -2, "pga_memory_operation": 669, "control_file_sequential_read": 53},
+    {"day": -1, "pga_memory_operation": 677, "control_file_sequential_read": 59},
+    {"day": 0,  "pga_memory_operation": 2,   "control_file_sequential_read": 642},
+    {"day": 1,  "pga_memory_operation": 0,   "control_file_sequential_read": 650},
+    {"day": 2,  "pga_memory_operation": 0,   "control_file_sequential_read": 656},
+    {"day": 3,  "pga_memory_operation": 0,   "control_file_sequential_read": 662},
+    {"day": 4,  "pga_memory_operation": 0,   "control_file_sequential_read": 663},
+    {"day": 5,  "pga_memory_operation": 1,   "control_file_sequential_read": 704},
+    {"day": 6,  "pga_memory_operation": 1,   "control_file_sequential_read": 666}
+  ],
+  "notes": [
+    "같은 수집 쿼리를 쓰는 12c 서버 다섯 대는 같은 기간 내내 PGA memory operation 이 위(주 5천~9천 회), control file sequential read 는 주 150~800 회였다.",
+    "값은 늘 세션 1개(COUNT=1), 시간대와 무관하게 시간당 21~37회로 균등 -> 업무 세션이 아니라 같은 순간에 도는 수집기 세션."
+  ]
+}

@@ -1,0 +1,8 @@
+##### sim waitevent_ash x200 (수집기 B 가 본 이벤트별 횟수, 세션 수 합)
+  ON_CPU                           98
+  log_file_sync                    15
+  PGA_memory_operation             3
+  Disk_file_operations_I/O         3
+  library_cache:_mutex_X           1
+  control_file_sequential_read     1
+  asynch_descriptor_resize         1

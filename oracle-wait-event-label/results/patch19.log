@@ -1,0 +1,21 @@
+[1] OPatch 교체 07:06:31
+OPatch Version: 12.2.0.1.56
+[2] DB RU 하위 패치만 압축 해제 07:06:38
+    Database Release Update : 19.33.0.0.261020 (39915792)
+[3] slim 이미지에서 지워진 jar 자리 채우기 07:08:11
+    빈 dbma.jar 생성
+[4] prereq 07:08:11
+Prereq "checkApplicable" for patch 39915792 passed.
+Prereq "checkConflictAgainstOHWithDetail" passed.
+[5] opatch apply 07:08:24
+Patch 39915792 successfully applied.
+Sub-set patch [29517242] has become inactive due to the application of a super-set patch [39915792].
+Please refer to Doc ID 2161861.1 for any possible further required actions.
+Log file location: /opt/oracle/product/19c/dbhome_1/cfgtoollogs/opatch/opatch2026-12-04_07-08-57AM_1.log
+
+OPatch succeeded.
+39915792;Database Release Update : 19.33.0.0.261020 (39915792)
+29585399;OCW RELEASE UPDATE 19.3.0.0.0 (29585399)
+
+OPatch succeeded.
+[done] 07:12:24

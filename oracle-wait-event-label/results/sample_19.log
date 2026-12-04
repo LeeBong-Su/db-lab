@@ -1,0 +1,6 @@
+##### sample runner=20000 samples=3000
+samples(active)=2174
+control file sequential read   | WAITED SHORT TIME	 2150  (98.9%)
+control file sequential read   | WAITING		   23  (1.1%)
+latch: shared pool	       | WAITED SHORT TIME	    1  (0%)
+runner execs=20000 sec=22.62

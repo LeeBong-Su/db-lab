@@ -1,0 +1,5 @@
+##### sample runner=20000 samples=3000
+samples(active)=1710
+control file sequential read   | WAITED SHORT TIME	 1688  (98.7%)
+control file sequential read   | WAITING		   22  (1.3%)
+runner execs=20000 sec=17.68

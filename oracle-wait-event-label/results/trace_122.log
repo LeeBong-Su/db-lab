@@ -1,0 +1,29 @@
+##### v$session_event (새 세션, undo_usage 1회)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EVENT					 WAIT_CLASS							  TOTAL_WAITS	      US
+---------------------------------------- ---------------------------------------------------------------- ----------- ----------
+Disk file operations I/O		 User I/O								    2	      52
+SQL*Net message to client		 Network								   15	       9
+control file sequential read		 System I/O								    8	      24
+events in waitclass Other		 Other									   32	     176
+log file sync				 Commit 								    1	    1251
+##### 10046 WAIT 순서 (undo_usage 커서 PARSING ~ CLOSE, 연속 같은 이벤트는 묶음)
+      1   [PARSE]
+      1   WAIT PGA memory operation
+      1   [EXEC]
+      1   WAIT SQL*Net message to client
+     13   WAIT PGA memory operation
+      1   WAIT asynch descriptor resize
+      2   WAIT Disk file operations I/O
+      1   WAIT PGA memory operation
+      4   WAIT control file sequential read
+      1   WAIT PGA memory operation
+      4   WAIT control file sequential read
+      4   WAIT PGA memory operation
+      1   [FETCH]
+      1   WAIT PGA memory operation
+      1   WAIT SQL*Net message from client
+      1   [FETCH]
+      1   WAIT PGA memory operation
+      1   WAIT SQL*Net message to client
+      1   WAIT SQL*Net message from client

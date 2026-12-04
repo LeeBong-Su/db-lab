@@ -1,0 +1,146 @@
+##### 19 S0 (생성 직후, fixed stats 없음)
+
+TABLE_NAME   NUM_ROWS ANALYZED
+---------- ---------- ----------------
+X$KCCFE
+X$KCCFN
+X$KCCLE
+X$KCCRT
+X$KTFBHC
+X$KTFBUE
+
+NAME
+--------------------------------------------------------------------------------
+VALUE
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+filesystemio_options
+none
+
+undo_usage	     rows=1 cfsr/exec=12 cfsr_us/exec=16.2 elapsed_ms/exec=1.4
+undo_part_datafiles  rows=1 cfsr/exec=12 cfsr_us/exec=11.7 elapsed_ms/exec=.2
+undo_part_extents    rows=1 cfsr/exec=0 cfsr_us/exec=0 elapsed_ms/exec=1
+redo_status	     rows=2 cfsr/exec=16 cfsr_us/exec=18.4 elapsed_ms/exec=.2
+----- plan undo_usage
+
+A.TABLESPACE_NAME||'|'||ROUND(A.DF_BYTES/1048576)||'|'||ROUND(NVL(SUM(B.ACTIVE_BYTES),0)/1048576)||'|'||ROUND(NVL(SUM(B.UNEXPIRED_BYTES),0)/1048576)||'|'||ROUND(NVL(SUM(B.EXPIRED_BYTES),0)/10485
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+UNDOTBS1|3280|0|3278|0
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	1c0wwx9pmv2rp, child number 1
+-------------------------------------
+SELECT a.tablespace_name || '|' ||	  ROUND(a.df_bytes / 1048576)
+|| '|' ||	 ROUND(NVL(SUM(b.active_bytes), 0) / 1048576) || '|' ||
+       ROUND(NVL(SUM(b.unexpired_bytes), 0) / 1048576) || '|' ||
+ROUND(NVL(SUM(b.expired_bytes), 0) / 1048576)	FROM (SELECT
+tablespace_name, SUM(bytes) df_bytes	       FROM dba_data_files
+    WHERE tablespace_name = 'UNDOTBS1'		GROUP BY
+tablespace_name) a,	   (SELECT tablespace_name,
+SUM(DECODE(status, 'ACTIVE', bytes, 0))    active_bytes,
+SUM(DECODE(status, 'UNEXPIRED', bytes, 0)) unexpired_bytes,
+   SUM(DECODE(status, 'EXPIRED', bytes, 0))   expired_bytes
+FROM dba_undo_extents	       WHERE tablespace_name = 'UNDOTBS1'
+   GROUP BY tablespace_name, status) b	WHERE a.tablespace_name =
+b.tablespace_name(+)  GROUP BY a.tablespace_name, a.df_bytes
+
+Plan hash value: 2471808889
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation			      | Name		 | Starts | E-Rows | A-Rows |	A-Time	 | Buffers | Reads  |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		      | 		 |	1 |	   |	  1 |00:00:00.01 |	92 |	  1 |	    |	    |	       |
+|   1 |  HASH GROUP BY			      | 		 |	1 |	 1 |	  1 |00:00:00.01 |	92 |	  1 |	875K|	875K|  496K (0)|
+|*  2 |   HASH JOIN OUTER		      | 		 |	1 |    970 |	  1 |00:00:00.01 |	92 |	  1 |  1538K|  1538K|  762K (0)|
+|   3 |    VIEW 			      | 		 |	1 |	 1 |	  1 |00:00:00.01 |	30 |	  1 |	    |	    |	       |
+|   4 |     HASH GROUP BY		      | 		 |	1 |	 1 |	  1 |00:00:00.01 |	30 |	  1 |  1127K|  1127K|  540K (0)|
+|   5 |      VIEW			      | DBA_DATA_FILES	 |	1 |	 2 |	  1 |00:00:00.01 |	30 |	  1 |	    |	    |	       |
+|   6 |       UNION-ALL 		      | 		 |	1 |	   |	  1 |00:00:00.01 |	30 |	  1 |	    |	    |	       |
+|   7 |        NESTED LOOPS		      | 		 |	1 |	 1 |	  0 |00:00:00.01 |	 4 |	  0 |	    |	    |	       |
+|*  8 | 	HASH JOIN		      | 		 |	1 |	 1 |	  0 |00:00:00.01 |	 4 |	  0 |  1316K|  1316K| 1170K (0)|
+|   9 | 	 NESTED LOOPS		      | 		 |	1 |	 1 |	 22 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|  10 | 	  TABLE ACCESS BY INDEX ROWID | TS$		 |	1 |	 1 |	  1 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|* 11 | 	   INDEX UNIQUE SCAN	      | I_TS1		 |	1 |	 1 |	  1 |00:00:00.01 |	 1 |	  0 |	    |	    |	       |
+|* 12 | 	  FIXED TABLE FULL	      | X$KCCFN 	 |	1 |	 1 |	 22 |00:00:00.01 |	 0 |	  0 |	    |	    |	       |
+|* 13 | 	 TABLE ACCESS FULL	      | FILE$		 |	1 |	 1 |	  0 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|* 14 | 	FIXED TABLE FULL	      | X$KCCFE 	 |	0 |	 1 |	  0 |00:00:00.01 |	 0 |	  0 |	    |	    |	       |
+|  15 |        NESTED LOOPS		      | 		 |	1 |	 1 |	  1 |00:00:00.01 |	26 |	  1 |	    |	    |	       |
+|  16 | 	NESTED LOOPS		      | 		 |	1 |	 1 |	  1 |00:00:00.01 |	26 |	  1 |	    |	    |	       |
+|  17 | 	 NESTED LOOPS		      | 		 |	1 |	 1 |	  1 |00:00:00.01 |	24 |	  1 |	    |	    |	       |
+|  18 | 	  NESTED LOOPS		      | 		 |	1 |	 1 |	 22 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|  19 | 	   TABLE ACCESS BY INDEX ROWID| TS$		 |	1 |	 1 |	  1 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|* 20 | 	    INDEX UNIQUE SCAN	      | I_TS1		 |	1 |	 1 |	  1 |00:00:00.01 |	 1 |	  0 |	    |	    |	       |
+|* 21 | 	   FIXED TABLE FULL	      | X$KCCFN 	 |	1 |	 1 |	 22 |00:00:00.01 |	 0 |	  0 |	    |	    |	       |
+|* 22 | 	  FIXED TABLE FIXED INDEX     | X$KTFBHC (ind:1) |     22 |	 1 |	  1 |00:00:00.01 |	22 |	  1 |	    |	    |	       |
+|* 23 | 	 TABLE ACCESS BY INDEX ROWID  | FILE$		 |	1 |	 1 |	  1 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|* 24 | 	  INDEX UNIQUE SCAN	      | I_FILE1 	 |	1 |	 1 |	  1 |00:00:00.01 |	 1 |	  0 |	    |	    |	       |
+|* 25 | 	FIXED TABLE FIXED INDEX       | X$KCCFE (ind:1)  |	1 |	 1 |	  1 |00:00:00.01 |	 0 |	  0 |	    |	    |	       |
+|  26 |    VIEW 			      | 		 |	1 |    970 |	  1 |00:00:00.01 |	62 |	  0 |	    |	    |	       |
+|  27 |     HASH GROUP BY		      | 		 |	1 |    970 |	  1 |00:00:00.01 |	62 |	  0 |	891K|	891K|  503K (0)|
+|  28 |      NESTED LOOPS		      | 		 |	1 |    970 |   1058 |00:00:00.01 |	62 |	  0 |	    |	    |	       |
+|  29 |       NESTED LOOPS		      | 		 |	1 |   3880 |   1058 |00:00:00.01 |	58 |	  0 |	    |	    |	       |
+|* 30 |        HASH JOIN		      | 		 |	1 |	 3 |	 10 |00:00:00.01 |	 4 |	  0 |  1651K|  1651K|  501K (0)|
+|* 31 | 	TABLE ACCESS FULL	      | UNDO$		 |	1 |	10 |	 10 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|* 32 | 	TABLE ACCESS BY INDEX ROWID   | TS$		 |	1 |	 1 |	  1 |00:00:00.01 |	 2 |	  0 |	    |	    |	       |
+|* 33 | 	 INDEX UNIQUE SCAN	      | I_TS1		 |	1 |	 1 |	  1 |00:00:00.01 |	 1 |	  0 |	    |	    |	       |
+|* 34 |        FIXED TABLE FIXED INDEX	      | X$KTFBUE (ind:1) |     10 |   1111 |   1058 |00:00:00.01 |	54 |	  0 |	    |	    |	       |
+|* 35 |       INDEX UNIQUE SCAN 	      | I_FILE2 	 |   1058 |	 1 |   1058 |00:00:00.01 |	 4 |	  0 |	    |	    |	       |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("A"."TABLESPACE_NAME"="B"."TABLESPACE_NAME")
+   8 - access("FNFNO"="F"."FILE#" AND "F"."TS#"="TS"."TS#")
+  11 - access("TS"."NAME"='UNDOTBS1')
+  12 - filter(("FNNAM" IS NOT NULL AND "FNTYP"=4 AND "INST_ID"=USERENV('INSTANCE') AND BITAND("FNFLG",4)<>4))
+  13 - filter("F"."SPARE1" IS NULL)
+  14 - filter(("X$KCCFE"."FENUM"="F"."FILE#" AND ("CON_ID" IS NULL OR "CON_ID"=TO_NUMBER(SYS_CONTEXT('USERENV','CON_ID')))))
+  20 - access("TS"."NAME"='UNDOTBS1')
+  21 - filter(("FNNAM" IS NOT NULL AND "FNTYP"=4 AND "INST_ID"=USERENV('INSTANCE') AND BITAND("FNFLG",4)<>4))
+  22 - filter(("FNFNO"="HC"."KTFBHCAFNO" AND "HC"."KTFBHCTSN"="TS"."TS#"))
+  23 - filter("F"."SPARE1" IS NOT NULL)
+  24 - access("FNFNO"="F"."FILE#")
+  25 - filter(("X$KCCFE"."FENUM"="F"."FILE#" AND ("CON_ID" IS NULL OR "CON_ID"=TO_NUMBER(SYS_CONTEXT('USERENV','CON_ID')))))
+  30 - access("T"."TS#"="U"."TS#")
+  31 - filter(("U"."STATUS$"<>1 AND INTERNAL_FUNCTION("U"."SPARE1")))
+  32 - filter(BITAND("T"."FLAGS",16777216)=0)
+  33 - access("T"."NAME"='UNDOTBS1')
+  34 - filter(("E"."KTFBUESEGBNO"="U"."BLOCK#" AND "E"."KTFBUESEGFNO"="U"."FILE#" AND "E"."KTFBUESEGTSN"="U"."TS#"))
+  35 - access("U"."TS#"="F"."TS#" AND "E"."KTFBUEFNO"="F"."RELFILE#")
+
+Note
+-----
+   - this is an adaptive plan
+
+----- plan redo_status
+
+STATUS||'|'||COUNT(*)
+---------------------------------------------------------
+CURRENT|1
+ACTIVE|2
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	cs3qd1mn8auw2, child number 1
+-------------------------------------
+SELECT status || '|' || COUNT(*)   FROM v$log  GROUP BY status
+
+Plan hash value: 4038839394
+
+------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation		  | Name	    | Starts | E-Rows | A-Rows |   A-Time   |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	  |		    |	   1 |	      |      2 |00:00:00.01 |	    |	    |	       |
+|   1 |  HASH GROUP BY		  |		    |	   1 |	    1 |      2 |00:00:00.01 |  1395K|  1395K|  625K (0)|
+|   2 |   NESTED LOOPS		  |		    |	   1 |	    1 |      3 |00:00:00.01 |	    |	    |	       |
+|*  3 |    FIXED TABLE FULL	  | X$KCCLE	    |	   1 |	    1 |      3 |00:00:00.01 |	    |	    |	       |
+|*  4 |    FIXED TABLE FIXED INDEX| X$KCCRT (ind:1) |	   3 |	    1 |      3 |00:00:00.01 |	    |	    |	       |
+------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - filter(("LE"."LEDUP"<>0 AND "LE"."INST_ID"=USERENV('INSTANCE')))
+   4 - filter(("RT"."INST_ID"=USERENV('INSTANCE') AND "LE"."LETHR"="RT"."RTNUM"))
+
