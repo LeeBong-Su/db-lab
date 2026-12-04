@@ -20,6 +20,7 @@ for name in ["Noto Sans CJK KR", "NanumGothic", "Malgun Gothic"]:
         plt.rcParams["font.family"] = name
         break
 plt.rcParams["axes.unicode_minus"] = False
+n0 = lambda v: f"{int(v + 0.5):,}"  # 사사오입 (:,.0f는 .5를 짝수로 반올림해 표와 1 차이가 남)
 
 # 그룹 순서: 기준 → glibc → jemalloc 스레드 가설 → jemalloc 튜닝
 ORDER = ["tc_default", "glibc", "glibc_arena4", "glibc_mmap128k",
@@ -48,10 +49,10 @@ ax.barh(list(ys), after, h, color=[col(c) for c in cfgs], label="부하 끝나�
 ax.barh([y + h for y in ys], [r or 0 for r in rel], h, color="white", edgecolor=[col(c) for c in cfgs],
         hatch="///", label="수동 회수(gdb) 직후, 버퍼풀 제외 익명 RSS")
 for y, p, a, r in zip(ys, peak, after, rel):
-    ax.text(p + 40, y - h, f"{p:,.0f}", va="center", fontsize=7.5, color="#555")
-    ax.text(a + 40, y, f"{a:,.0f}", va="center", fontsize=8.5, fontweight="bold")
+    ax.text(p + 40, y - h, n0(p), va="center", fontsize=7.5, color="#555")
+    ax.text(a + 40, y, n0(a), va="center", fontsize=8.5, fontweight="bold")
     if r:
-        ax.text(r + 40, y + h, f"{r:,.0f}", va="center", fontsize=7.5)
+        ax.text(r + 40, y + h, n0(r), va="center", fontsize=7.5)
 pfs = round(sum(mem[c]["pfs_nonbp"] for c in cfgs) / len(cfgs))
 ax.axvline(pfs, color="#d1495b", ls="--", lw=1)
 ax.text(pfs + 30, len(cfgs) - 0.35, f"PFS가 본 실제 사용량(비BP) 약 {pfs} MiB", color="#d1495b", fontsize=8.5)
