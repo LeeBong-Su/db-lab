@@ -1,0 +1,108 @@
+[run] 8.0 never round=1
+  point docs/s=   474,638 cpu= 139.9s errors=0 after rss=3010.4 huge=0.0
+  scan  docs/s=31,650,000 cpu= 159.6s errors=0 after rss=3020.1 huge=0.0
+  churn docs/s= 1,270,000 cpu= 141.8s errors=0 after rss=3288.6 huge=0.0
+  idle  rss 3288.6 → 3245.4, huge 0.0 → 0.0, unmapped 4.8 → 54.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 madvise round=1
+  point docs/s=   472,713 cpu= 140.1s errors=0 after rss=3011.8 huge=0.0
+  scan  docs/s=31,950,000 cpu= 159.5s errors=0 after rss=3012.3 huge=0.0
+  churn docs/s= 1,290,000 cpu= 143.1s errors=0 after rss=3288.5 huge=0.0
+  idle  rss 3288.5 → 3249.4, huge 0.0 → 0.0, unmapped 4.8 → 50.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 always round=1
+  point docs/s=   485,977 cpu= 138.0s errors=0 after rss=3303.1 huge=3194.0
+  scan  docs/s=30,300,000 cpu= 159.9s errors=0 after rss=3303.4 huge=3194.0
+  churn docs/s= 1,260,000 cpu= 141.5s errors=0 after rss=3573.7 huge=3462.0
+  idle  rss 3573.7 → 3540.5, huge 3462.0 → 3428.0, unmapped 4.8 → 46.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 tcm round=1
+  point docs/s=   474,697 cpu= 137.9s errors=0 after rss=3302.6 huge=3192.0
+  scan  docs/s=32,550,000 cpu= 160.1s errors=0 after rss=3304.8 huge=3194.0
+  churn docs/s= 1,280,000 cpu= 142.0s errors=0 after rss=3579.1 huge=3466.0
+  idle  rss 3579.1 → 3525.9, huge 3466.0 → 3412.0, unmapped 4.8 → 64.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 7.0 never round=1
+  point docs/s=   558,046 cpu= 140.6s errors=0 after rss=2983.9 huge=0.0
+  scan  docs/s=23,550,000 cpu= 159.6s errors=0 after rss=2989.8 huge=0.0
+  churn docs/s= 2,720,000 cpu= 157.9s errors=0 after rss=3506.4 huge=0.0
+  idle  rss 3506.4 → 3506.4, huge 0.0 → 0.0, unmapped 0.5 → 0.5
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 7.0 always round=1
+  point docs/s=   545,289 cpu= 141.2s errors=0 after rss=2985.3 huge=56.0
+  scan  docs/s=23,550,000 cpu= 159.5s errors=0 after rss=2985.4 huge=56.0
+  churn docs/s= 2,640,000 cpu= 157.7s errors=0 after rss=3529.0 huge=62.0
+  idle  rss 3529.0 → 3531.1, huge 62.0 → 64.0, unmapped 1.1 → 1.1
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 madvise round=2
+  point docs/s=   456,737 cpu= 139.3s errors=0 after rss=3011.8 huge=0.0
+  scan  docs/s=33,000,000 cpu= 160.0s errors=0 after rss=3012.3 huge=0.0
+  churn docs/s= 1,260,000 cpu= 142.7s errors=0 after rss=3297.0 huge=0.0
+  idle  rss 3297.0 → 3240.2, huge 0.0 → 0.0, unmapped 4.8 → 68.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 always round=2
+  point docs/s=   488,831 cpu= 138.0s errors=0 after rss=3301.8 huge=3192.0
+  scan  docs/s=34,350,000 cpu= 160.1s errors=0 after rss=3306.0 huge=3196.0
+  churn docs/s= 1,270,000 cpu= 142.0s errors=0 after rss=3594.5 huge=3482.0
+  idle  rss 3594.5 → 3539.2, huge 3482.0 → 3426.0, unmapped 4.8 → 66.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 tcm round=2
+  point docs/s=   484,348 cpu= 138.2s errors=0 after rss=3302.4 huge=3192.0
+  scan  docs/s=34,500,000 cpu= 160.0s errors=0 after rss=3304.6 huge=3194.0
+  churn docs/s= 1,280,000 cpu= 142.7s errors=0 after rss=3591.0 huge=3478.0
+  idle  rss 3591.0 → 3531.8, huge 3478.0 → 3418.0, unmapped 4.8 → 70.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 7.0 never round=2
+  point docs/s=   532,476 cpu= 141.5s errors=0 after rss=2981.6 huge=0.0
+  scan  docs/s=22,800,000 cpu= 159.5s errors=0 after rss=2981.8 huge=0.0
+  churn docs/s= 2,450,000 cpu= 158.0s errors=0 after rss=3512.4 huge=0.0
+  idle  rss 3512.4 → 3512.4, huge 0.0 → 0.0, unmapped 0.6 → 0.6
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 7.0 always round=2
+  point docs/s=   540,306 cpu= 140.7s errors=0 after rss=2983.1 huge=50.0
+  scan  docs/s=22,500,000 cpu= 159.7s errors=0 after rss=2983.2 huge=50.0
+  churn docs/s= 2,560,000 cpu= 157.7s errors=0 after rss=3527.3 huge=56.0
+  idle  rss 3527.2 → 3529.2, huge 56.0 → 58.0, unmapped 0.6 → 0.6
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 never round=2
+  point docs/s=   473,578 cpu= 140.1s errors=0 after rss=3011.3 huge=0.0
+  scan  docs/s=33,750,000 cpu= 159.6s errors=0 after rss=3011.8 huge=0.0
+  churn docs/s= 1,160,000 cpu= 141.1s errors=0 after rss=3297.3 huge=0.0
+  idle  rss 3297.3 → 3253.5, huge 0.0 → 0.0, unmapped 4.8 → 56.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 always round=3
+  point docs/s=   469,592 cpu= 136.9s errors=0 after rss=3301.5 huge=3192.0
+  scan  docs/s=30,900,000 cpu= 160.1s errors=0 after rss=3303.7 huge=3194.0
+  churn docs/s=   930,000 cpu= 139.6s errors=0 after rss=3584.1 huge=3472.0
+  idle  rss 3584.1 → 3536.9, huge 3472.0 → 3424.0, unmapped 4.8 → 58.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 tcm round=3
+  point docs/s=   463,697 cpu= 136.8s errors=0 after rss=3302.0 huge=3194.0
+  scan  docs/s=33,000,000 cpu= 160.0s errors=0 after rss=3304.2 huge=3196.0
+  churn docs/s= 1,250,000 cpu= 141.8s errors=0 after rss=3590.6 huge=3480.0
+  idle  rss 3590.6 → 3551.4, huge 3480.0 → 3440.0, unmapped 4.8 → 50.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 7.0 never round=3
+  point docs/s=   554,695 cpu= 140.7s errors=0 after rss=2984.1 huge=0.0
+  scan  docs/s=23,400,000 cpu= 163.5s errors=0 after rss=2984.2 huge=0.0
+  churn docs/s= 2,620,000 cpu= 157.6s errors=0 after rss=3510.3 huge=0.0
+  idle  rss 3510.3 → 3510.3, huge 0.0 → 0.0, unmapped 0.6 → 0.6
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 7.0 always round=3
+  point docs/s=   533,532 cpu= 140.9s errors=0 after rss=2986.1 huge=54.0
+  scan  docs/s=23,850,000 cpu= 159.5s errors=0 after rss=2986.2 huge=54.0
+  churn docs/s= 2,740,000 cpu= 157.3s errors=0 after rss=3528.5 huge=60.0
+  idle  rss 3528.5 → 3530.4, huge 60.0 → 62.0, unmapped 1.1 → 1.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 never round=3
+  point docs/s=   476,661 cpu= 139.8s errors=0 after rss=3012.5 huge=0.0
+  scan  docs/s=33,750,000 cpu= 159.7s errors=0 after rss=3013.3 huge=0.0
+  churn docs/s= 1,300,000 cpu= 141.7s errors=0 after rss=3306.3 huge=0.0
+  idle  rss 3306.3 → 3244.5, huge 0.0 → 0.0, unmapped 4.8 → 74.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
+[run] 8.0 madvise round=3
+  point docs/s=   453,672 cpu= 139.2s errors=0 after rss=3011.3 huge=0.0
+  scan  docs/s=29,550,000 cpu= 160.0s errors=0 after rss=3012.2 huge=0.0
+  churn docs/s= 1,120,000 cpu= 142.4s errors=0 after rss=3300.4 huge=0.0
+  idle  rss 3300.4 → 3233.1, huge 0.0 → 0.0, unmapped 4.8 → 80.3
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}

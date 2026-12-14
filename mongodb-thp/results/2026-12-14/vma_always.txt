@@ -1,0 +1,27 @@
+===== mongo 7.0 / THP {'enabled': 'always', 'defrag': 'madvise', 'max_ptes_none': '511'} / 워밍업 직후 / THP_enabled: 1
+VMA 291개, RSS 2,908 MiB, AnonHugePages 56 MiB
+  size MiB   rss MiB  huge MiB   2M정렬 THPelig  name
+   2,861.2   2,820.0      54.0      N       1  [heap]
+      67.7      54.9       0.0      N       0  /usr/bin/mongod
+      59.9      16.5       0.0      N       0  /usr/bin/mongod
+       3.9       3.7       2.0      N       1  [anon]
+       2.4       1.7       0.0      N       0  /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+       1.7       1.7       0.0      N       0  /usr/bin/mongod
+       1.6       1.4       0.0      N       0  /usr/lib/x86_64-linux-gnu/libc.so.6
+       0.7       0.7       0.0      N       0  /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+2 MiB 미만 익명 VMA: 16개, RSS 0.2 MiB
+
+===== mongo 8.0 / THP {'enabled': 'always', 'defrag': 'madvise', 'max_ptes_none': '511'} / 워밍업 직후 / THP_enabled: 1
+VMA 316개, RSS 3,227 MiB, AnonHugePages 3,118 MiB
+  size MiB   rss MiB  huge MiB   2M정렬 THPelig  name
+   1,024.0   1,024.0   1,024.0      Y       1  [anon:tcmalloc_region_NORMAL]
+   1,022.0   1,022.0   1,022.0      Y       1  [anon:tcmalloc_region_NORMAL]
+   1,026.0     996.0     996.0      Y       1  [anon:tcmalloc_region_NORMAL]
+      72.0      72.0      72.0      Y       1  [anon:tcmalloc_region_NORMAL]
+      78.1      65.1       0.0      N       0  /usr/bin/mongod
+      72.1      20.9       0.0      N       0  /usr/bin/mongod
+       8.0       6.4       0.0      Y       0  [anon:tcmalloc_region_METADATA]
+       3.2       3.2       2.0      N       1  [anon]
+2 MiB 미만 익명 VMA: 17개, RSS 0.2 MiB
+
+[thp] 복원: {'enabled': 'madvise', 'defrag': 'madvise', 'max_ptes_none': '511'}
