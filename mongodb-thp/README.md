@@ -18,7 +18,7 @@ MongoDB 8.0을 새로 설치하고 mongosh로 붙었더니 기동 경고가 세 
 1. **경고는 커널 THP 값만 바꿔도 그대로 재현된다.** RHEL 계열 커널 기본값(`enabled=always`, `defrag=madvise`, `max_ptes_none=511`)에서 8.0은 `defrag`와 `max_ptes_none`을 바꾸라는 경고 두 줄을 띄운다. 처음 본 화면과 같다. 같은 설정에서 7.0은 **THP를 `never`로 바꾸라고** 경고한다. 두 버전이 같은 커널 설정을 두고 정반대로 경고한다.
 2. **권고가 뒤집힌 이유는 메모리 할당기다.** THP `always`에서 WiredTiger 캐시를 3GB 채우면 **8.0은 RSS의 97%가 huge page였고, 7.0은 2%였다.** 8.0의 새 TCMalloc은 2MB로 정렬된 1GB 영역을 잡아서 처음부터 huge page로 채운다. 7.0의 gperftools TCMalloc은 `[heap]` 하나를 늘려 가며 쓰는데, 이 영역은 THP를 켜도 거의 4KB 페이지로 남는다.
 3. **Ubuntu 기본값(`madvise`)에서는 8.0도 huge page를 하나도 쓰지 못한다(0%).** mongod가 `MADV_HUGEPAGE`를 요청하지 않으니 `never`와 같은 상태다. 8.0 경고는 `madvise`를 `"never"`로 표시하는데, 소스에 값이 고정돼 있어서 생기는 표시다. 실제 동작만 보면 틀린 말도 아니다.
-4. **8.0에서 THP를 켜면 RSS가 약 290MiB(+9%) 늘었다.** 할당기가 실제로 쓰는 양은 3,205MiB로 같았다. 할당기가 비워 둔 공간까지 2MB 단위로 실제 메모리가 붙기 때문이다.
+4. **8.0에서 THP를 켜면 RSS가 약 290MiB(약 +10%) 늘었다.** 할당기가 실제로 쓰는 양은 3,205MiB로 같았다. 할당기가 비워 둔 공간까지 2MB 단위로 실제 메모리가 붙기 때문이다.
 5. **처리량 이득은 이 환경에서 노이즈와 구분되지 않았다.** point 조회 때 mongod CPU가 THP를 켠 6회 모두 1~2% 적긴 했다. 하지만 `never`와 메모리 상태가 똑같은 `madvise`도 never 대비 -2.6~-4.7% 흔들렸다. 캐시 3GB, 8코어, 20초 측정 규모에서는 구글이 보고한 수 % 수준의 이득을 가려낼 수 없었다.
 6. **8.0 권고값(`defer+madvise`, `max_ptes_none=0`)과 RHEL 기본값(`always`)의 차이는 보이지 않았다.** 메모리와 처리량이 같았다. 이 두 값은 메모리가 조각나고 압박받는 장시간 운영을 위한 설정이라 이번 실험 범위 밖이다.
 7. 덤으로, **부하가 끝난 뒤 할당기가 쥐고 있는 메모리는 7.0이 훨씬 컸다.** 7.0은 page heap free가 469~503MiB였고 60초 동안 OS에 돌려준 양이 0이었다. 8.0은 253~273MiB였고 60초 동안 약 40~75MiB를 돌려줬다. [mariadb-allocator](../mariadb-allocator/)에서 본 gperftools TCMalloc의 "돌려주지 않는" 동작이 MongoDB 7.0에서도 보인다.
@@ -30,7 +30,7 @@ MongoDB 8.0을 새로 설치하고 mongosh로 붙었더니 기동 경고가 세 
 | 8.0 never | 3줄 | 0% | 2,937 MiB | 기준 | 경고만 남음 |
 | 8.0 madvise (Ubuntu 기본) | 3줄 (`enabled`를 `never`로 표시) | 0% | 2,937 MiB | 노이즈 폭 (-3 ~ -5%) | 사실상 never |
 | 8.0 always (RHEL 기본) | 2줄 (`defrag`, `max_ptes_none`) | 97% | 3,226 MiB | 유의차 없음 | **처음 본 경고 화면** |
-| 8.0 권고 (`always`+`defer+madvise`+`0`) | 없음 | 97% | 3,227 MiB | 유의차 없음 | 공식 권고. RSS +9%는 감안 |
+| 8.0 권고 (`always`+`defer+madvise`+`0`) | 없음 | 97% | 3,227 MiB | 유의차 없음 | 공식 권고. RSS 약 +10%는 감안 |
 
 ---
 
@@ -229,7 +229,7 @@ VMA 316개, RSS 3,227 MiB, AnonHugePages 3,118 MiB
 커널은 페이지 폴트가 났을 때, 그 주소를 포함한 2MB 정렬 구간 전체가 VMA 안에 있어야 huge page를 준다. 7.0의 gperftools TCMalloc은 brk로 `[heap]`을 조금씩 늘려 가며 바로 쓴다. 새로 쓰는 주소는 늘 힙 끝 근처라서 2MB 구간이 힙 밖으로 삐져나가 4KB 페이지로 채워지는 것으로 보인다. 한 번 4KB로 채워진 곳은 khugepaged가 나중에 합치기 전까지 그대로 남는다.
 그래서 7.0에서 THP 효과는 khugepaged의 백그라운드 병합으로만 들어온다. 그 병합이 2-1의 "할당기는 쪼개고 커널은 합치는" 충돌 지점이다. 이번처럼 짧은 측정에서는 병합이 거의 일어나지 않아 7.0 `always`가 `never`와 같은 결과를 냈다. brk 증가 단위는 strace로 확인하지 못했다(이 호스트에 strace가 없다).
 
-### 8.0 + THP는 왜 RSS가 9% 늘었나
+### 8.0 + THP는 왜 RSS가 10% 가까이 늘었나
 
 8.0에서 할당자가 쓰는 양(3,205MiB)과 page heap free(약 240MiB)는 THP 설정과 상관없이 같았다. 다른 건 RSS뿐이다. `never`에서는 free 공간 중 한 번도 건드리지 않은 4KB 페이지가 RSS에 잡히지 않는다. `always`에서는 2MB 구간의 첫 폴트 때 2MB 전체가 붙어서, free 공간까지 RSS가 된다. 그래서 "RSS − 사용 중"이 40MiB에서 330MiB로 늘었다.
 huge page를 쓰는 대가로 빈 공간까지 메모리를 내주는 것이고, 운영에서는 캐시 크기를 정할 때 이만큼 여유를 둬야 한다.
@@ -256,7 +256,7 @@ huge page의 이득은 TLB miss가 줄어드는 데서 나온다. 이번 부하�
 - **8.0은 공식 권고대로 맞춘다.** [MongoDB 문서의 systemd 유닛](https://www.mongodb.com/docs/manual/administration/tcmalloc-performance/)을 쓰고, 적용한 뒤 **mongod를 재시작해야** 경고가 사라진다. 경고는 기동할 때 한 번만 판정한다.
 - **RHEL 계열은 `enabled`가 이미 `always`다.** `defrag`와 `max_ptes_none` 두 값만 바꾸면 THP 경고가 없어진다. tuned를 쓰면 부팅 때 값이 덮어써지니 커스텀 프로필도 같이 만든다.
 - **Docker로 띄웠다면 호스트에서 바꾼다.** 컨테이너 안에서는 바꿀 수 없다. Ubuntu·WSL 기본값(`madvise`)이면 mongod는 huge page를 전혀 쓰지 못한다.
-- **메모리 예산을 다시 본다.** 이번 실험에서는 THP를 켜자 RSS가 약 9% 늘었다. WiredTiger 캐시를 메모리에 빠듯하게 잡았다면 여유를 확인한다.
+- **메모리 예산을 다시 본다.** 이번 실험에서는 THP를 켜자 RSS가 약 10% 늘었다(2,937 → 3,227 MiB). WiredTiger 캐시를 메모리에 빠듯하게 잡았다면 여유를 확인한다.
 - **한 호스트에 7.0 이하와 8.0을 같이 두지 않는다.** THP는 프로세스별로 나눌 수 없어서, 7.0 경고와 8.0 경고 중 하나는 반드시 남는다.
 - 커널 6.19~7.0.13은 8.0 크래시 이슈가 있으니 `uname -r`을 확인한다(8.0 릴리스 노트).
 
